@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NEXUS — Agência de Marketing Digital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --black: #0A0A0A;
+      --white: #F5F5F0;
+      --accent: #C8FF00;
+      --gray: #1A1A1A;
+      --gray2: #2A2A2A;
+      --muted: #888;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+ 
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 6%;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1f1f1f;
+    }
+ 
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+ 
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+ 
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+ 
+    .nav-links a:hover { color: var(--white); }
+ 
+    .nav-cta {
+      background: var(--accent);
+      color: var(--black) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      font-weight: 500 !important;
+      transition: opacity 0.2s !important;
+    }
+ 
+    .nav-cta:hover { opacity: 0.85; }
+ 
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10rem 6% 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(200,255,0,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+ 
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+ 
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px; height: 1px;
+      background: var(--accent);
+    }
+ 
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      max-width: 900px;
+      margin-bottom: 2rem;
+    }
+ 
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+ 
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+ 
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+ 
+    .btn-primary {
+      background: var(--accent);
+      color: var(--black);
+      padding: 1rem 2.2rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: transform 0.2s, opacity 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+ 
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+ 
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      padding: 1rem 2.2rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid #333;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: border-color 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+ 
+    .btn-ghost:hover { border-color: var(--white); }
+ 
+    .hero-stats {
+      display: flex;
+      gap: 4rem;
+      margin-top: 5rem;
+      padding-top: 3rem;
+      border-top: 1px solid #1f1f1f;
+      flex-wrap: wrap;
+    }
+ 
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+ 
+    .stat-number span { color: var(--accent); }
+ 
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.2rem;
+    }
+ 
+    /* MARQUEE */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--accent);
+      padding: 0.9rem 0;
+    }
+ 
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      white-space: nowrap;
+      animation: marquee 18s linear infinite;
+    }
+ 
+    .marquee-track span {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--black);
+      flex-shrink: 0;
+    }
+ 
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+ 
+    /* SERVICES */
+    .services {
+      padding: 8rem 6%;
+    }
+ 
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+ 
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 4rem;
+      max-width: 600px;
+    }
+ 
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1px;
+      background: #1f1f1f;
+      border: 1px solid #1f1f1f;
+    }
+ 
+    .service-card {
+      background: var(--black);
+      padding: 2.8rem 2.4rem;
+      transition: background 0.25s;
+      cursor: default;
+    }
+ 
+    .service-card:hover { background: var(--gray); }
+ 
+    .service-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1.4rem;
+    }
+ 
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+ 
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+ 
+    /* RESULTS */
+    .results {
+      padding: 8rem 6%;
+      background: var(--gray);
+    }
+ 
+    .results-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+ 
+    .results-text h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+ 
+    .results-text p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.85;
+      margin-bottom: 2rem;
+    }
+ 
+    .results-numbers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+ 
+    .result-item {
+      border-left: 2px solid var(--accent);
+      padding-left: 1.2rem;
+    }
+ 
+    .result-value {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+ 
+    .result-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+ 
+    /* PROCESS */
+    .process {
+      padding: 8rem 6%;
+    }
+ 
+    .process-steps {
+      margin-top: 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+ 
+    .process-step {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 2rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid #1f1f1f;
+      align-items: start;
+    }
+ 
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      padding-top: 0.3rem;
+    }
+ 
+    .step-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+ 
+    .step-content p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+ 
+    /* TESTIMONIALS */
+    .testimonials {
+      padding: 8rem 6%;
+      background: var(--gray);
+    }
+ 
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+ 
+    .testimonial-card {
+      background: var(--gray2);
+      padding: 2.4rem;
+      border-radius: 4px;
+      border: 1px solid #333;
+    }
+ 
+    .testimonial-card p {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: #ccc;
+      margin-bottom: 1.6rem;
+    }
+ 
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+ 
+    .author-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--black);
+      flex-shrink: 0;
+    }
+ 
+    .author-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+ 
+    .author-role {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+ 
+    /* CTA */
+    .cta-section {
+      padding: 8rem 6%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px; height: 400px;
+      background: radial-gradient(ellipse, rgba(200,255,0,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+ 
+    .cta-section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+ 
+    .cta-section h2 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+ 
+    .cta-section p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 3rem;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+ 
+    /* FOOTER */
+    footer {
+      border-top: 1px solid #1f1f1f;
+      padding: 2.5rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+ 
+    footer .logo { font-size: 1.1rem; }
+ 
+    footer p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+ 
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+ 
+      .results-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+ 
+      .hero-stats { gap: 2rem; }
+ 
+      .process-step {
+        grid-template-columns: 50px 1fr;
+        gap: 1rem;
+      }
+    }
+ 
+    /* ANIMATIONS */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+ 
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+ 
+  <!-- NAV -->
+  <nav>
+    <div class="logo">NEXUS</div>
+    <ul class="nav-links">
+      <li><a href="#services">Serviços</a></li>
+      <li><a href="#results">Resultados</a></li>
+      <li><a href="#process">Processo</a></li>
+      <li><a href="#contact" class="nav-cta">Falar com especialista</a></li>
+    </ul>
+  </nav>
+ 
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Agência de Marketing Digital</p>
+    <h1>Seu negócio merece<br/><em>resultados reais.</em></h1>
+    <p class="hero-sub">Transformamos cliques em clientes com estratégias de marketing digital que geram receita — não apenas métricas de vaidade.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Quero crescer agora</a>
+      <a href="#results" class="btn-ghost">Ver resultados</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-number">+<span>850</span></div>
+        <div class="stat-label">Clientes atendidos</div>
+      </div>
+      <div>
+        <div class="stat-number"><span>12x</span></div>
+        <div class="stat-label">ROI médio gerado</div>
+      </div>
+      <div>
+        <div class="stat-number">R$<span>47M</span></div>
+        <div class="stat-label">Em receita gerada</div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>SEO</span><span>•</span>
+      <span>Tráfego Pago</span><span>•</span>
+      <span>Landing Pages</span><span>•</span>
+      <span>Funil de Vendas</span><span>•</span>
+      <span>Email Marketing</span><span>•</span>
+      <span>Social Media</span><span>•</span>
+      <span>Copywriting</span><span>•</span>
+      <span>CRO</span><span>•</span>
+      <span>SEO</span><span>•</span>
+      <span>Tráfego Pago</span><span>•</span>
+      <span>Landing Pages</span><span>•</span>
+      <span>Funil de Vendas</span><span>•</span>
+      <span>Email Marketing</span><span>•</span>
+      <span>Social Media</span><span>•</span>
+      <span>Copywriting</span><span>•</span>
+      <span>CRO</span><span>•</span>
+    </div>
+  </div>
+ 
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <p class="section-label fade-up">O que fazemos</p>
+    <h2 class="section-title fade-up">Serviços que<br/>movem o ponteiro.</h2>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon">⚡</div>
+        <h3>Tráfego Pago</h3>
+        <p>Google Ads e Meta Ads gerenciados com foco em CAC baixo e ROAS alto. Seu orçamento trabalha com inteligência.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🎯</div>
+        <h3>Funil de Vendas</h3>
+        <p>Desenhamos toda a jornada do cliente — do clique ao pagamento — com automações que vendem enquanto você dorme.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">📐</div>
+        <h3>Landing Pages</h3>
+        <p>Páginas criadas para converter, não só para impressionar. Design e copy alinhados com o que seu cliente precisa ouvir.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🔍</div>
+        <h3>SEO Estratégico</h3>
+        <p>Posicionamento orgânico que gera tráfego qualificado de forma consistente e previsível a longo prazo.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">✉️</div>
+        <h3>Email Marketing</h3>
+        <p>Sequências de nutrição e campanhas que mantêm sua audiência aquecida e pronta para comprar.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">📊</div>
+        <h3>Analytics & CRO</h3>
+        <p>Dados que revelam o que está freando suas vendas e otimizações que desbloqueiam crescimento real.</p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- RESULTS -->
+  <section class="results" id="results">
+    <div class="results-inner">
+      <div class="results-text fade-up">
+        <p class="section-label">Por que a NEXUS</p>
+        <h2>Não vendemos promessas.<br/>Entregamos números.</h2>
+        <p>Cada estratégia é construída com base em dados reais do seu mercado. Nada de templates genéricos — apenas o que funciona para o seu negócio.</p>
+        <a href="#contact" class="btn-primary">Começar agora</a>
+      </div>
+      <div class="results-numbers fade-up">
+        <div class="result-item">
+          <div class="result-value">+320%</div>
+          <div class="result-desc">Aumento médio em conversões</div>
+        </div>
+        <div class="result-item">
+          <div class="result-value">-58%</div>
+          <div class="result-desc">Redução no custo por lead</div>
+        </div>
+        <div class="result-item">
+          <div class="result-value">90 dias</div>
+          <div class="result-desc">Para ver resultados concretos</div>
+        </div>
+        <div class="result-item">
+          <div class="result-value">97%</div>
+          <div class="result-desc">Taxa de retenção de clientes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <p class="section-label fade-up">Como trabalhamos</p>
+    <h2 class="section-title fade-up">Um processo direto<br/>ao resultado.</h2>
+    <div class="process-steps">
+      <div class="process-step fade-up">
+        <div class="step-num">ETAPA 01</div>
+        <div class="step-content">
+          <h3>Diagnóstico</h3>
+          <p>Analisamos seu negócio, concorrência e mercado para identificar as alavancas de crescimento com maior potencial.</p>
+        </div>
+      </div>
+      <div class="process-step fade-up">
+        <div class="step-num">ETAPA 02</div>
+        <div class="step-content">
+          <h3>Estratégia</h3>
+          <p>Montamos um plano personalizado com canais, mensagens e metas claras — sem achismos, só dados.</p>
+        </div>
+      </div>
+      <div class="process-step fade-up">
+        <div class="step-num">ETAPA 03</div>
+        <div class="step-content">
+          <h3>Execução</h3>
+          <p>Nosso time coloca tudo no ar com velocidade e precisão. Cada detalhe revisado antes de ir ao público.</p>
+        </div>
+      </div>
+      <div class="process-step fade-up">
+        <div class="step-num">ETAPA 04</div>
+        <div class="step-content">
+          <h3>Otimização contínua</h3>
+          <p>Monitoramos, testamos e ajustamos em tempo real para maximizar os resultados a cada semana.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <p class="section-label fade-up">Quem confia na NEXUS</p>
+    <h2 class="section-title fade-up">Clientes que<br/>cresceram de verdade.</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-up">
+        <p>"Em 60 dias a NEXUS triplicou nossas vendas online. O que mais me impressionou foi a velocidade de execução e a clareza nas métricas."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RM</div>
+          <div>
+            <div class="author-name">Rafael Mendes</div>
+            <div class="author-role">CEO, Vitalize Suplementos</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <p>"Antes eu jogava dinheiro fora em anúncios sem retorno. Com a NEXUS, cada real investido voltou multiplicado. Resultado em menos de 90 dias."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">CL</div>
+          <div>
+            <div class="author-name">Camila Lima</div>
+            <div class="author-role">Fundadora, Escola Método</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <p>"A equipe entende de negócio, não só de marketing. Eles pensaram comigo no modelo, no posicionamento e na oferta. Parceiros de verdade."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">DT</div>
+          <div>
+            <div class="author-name">Diego Torres</div>
+            <div class="author-role">Diretor, Grupo Alavanca</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <h2>Pronto para<br/><em>escalar de verdade?</em></h2>
+    <p>Fale com um especialista hoje e descubra o potencial real do seu negócio.</p>
+    <a href="mailto:contato@nexusmarketing.com.br" class="btn-primary">Quero falar com um especialista</a>
+  </section>
+ 
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">NEXUS</div>
+    <p>© 2025 NEXUS Marketing Digital. Todos os direitos reservados.</p>
+  </footer>
+ 
+  <script>
+    // Fade-up on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+ 
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
